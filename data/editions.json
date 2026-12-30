@@ -1,0 +1,121 @@
+{
+  "site_title": "The Daily Bookshelf",
+  "curator_for": "Dylan",
+  "last_updated": "2026-12-30T13:30:00Z",
+  "editions": [
+    {
+      "edition_number": 1,
+      "date": "2026-12-30",
+      "display_date": "Wednesday, 30 December 2026",
+      "regulatory_focus": "UK Construction — JCT 2024 & Building Safety",
+      "editors_note": "Welcome to your inaugural shelf. Today's three deep dives tackle the exact triangle that turns legal curiosity into legal engineering craft: how to stress-test non-deterministic agents, why in-house teams stall after buying AI, and where unamended JCT 2024 contracts leave statutory building-safety exposure open. To balance the weight, we close with a calm Whitehall look at fiscal devolution and Jonathan Wilson's incisive diagnosis of Manchester United's defensive fragility.",
+      "articles": [
+        {
+          "id": "ed1-1",
+          "pillar": "Agentic AI & Legal Engineering",
+          "pillar_key": "agentic-legal-eng",
+          "depth": "Deep Dive",
+          "spine_short_title": "Demystifying Agent Evals",
+          "spine_color": "#234238",
+          "title": "Demystifying evals for AI agents",
+          "author": "Anthropic Engineering",
+          "publication": "Anthropic",
+          "published_date": "2026",
+          "read_time_mins": 14,
+          "access": "Open Access",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "why_read": "As you build automated workflows for risk-averse in-house legal teams, prompting gets you a demo—evals get you permission to ship. This grounded engineering guide directly addresses your gap around stress-testing agentic systems and mirrors the validation discipline you'll also need for AIGP governance exams.",
+          "takeaways": [
+            "Why evaluating multi-step legal agents requires grading trajectories, transcripts, and final state—not just checking a single final response.",
+            "How to combine deterministic code-based graders, model-based rubrics, and targeted human legal review without creating an unmaintainable test suite.",
+            "A practical mental model for separating reliable failure-mode detection from fragile prompt tweaking before an in-house team trusts a workflow."
+          ]
+        },
+        {
+          "id": "ed1-2",
+          "pillar": "In-House Legal Ops & Buying",
+          "pillar_key": "in-house-ops",
+          "depth": "Deep Dive",
+          "spine_short_title": "In-House AI Reality",
+          "spine_color": "#1F3247",
+          "title": "Inhouse Embraces AI…And Does Little With It",
+          "author": "Artificial Lawyer",
+          "publication": "Artificial Lawyer",
+          "published_date": "August 2026",
+          "read_time_mins": 8,
+          "access": "Open Access",
+          "url": "https://www.artificiallawyer.com/2026/08/18/inhouse-embraces-ai-and-does-little-with-it/",
+          "why_read": "Understanding why corporate legal departments buy tools yet fail to operationalise them is arguably a legal engineer's highest-leverage edge. Read this with a builder's eye: the gap between licensing AI and embedding it into daily contracting is exactly the problem your future role gets hired to solve.",
+          "takeaways": [
+            "Why adding isolated AI point solutions onto fragmented drives and missing playbooks simply scales operational chaos rather than fixing it.",
+            "How the gap between headline adoption metrics and actual workflow integration shapes what General Counsel genuinely value during procurement.",
+            "Questions to diagnose whether an in-house team has the data foundations and named workflow ownership required before you automate anything."
+          ]
+        },
+        {
+          "id": "ed1-3",
+          "pillar": "Regulatory & Contract Depth",
+          "pillar_key": "regulatory-contracts",
+          "depth": "Deep Dive",
+          "spine_short_title": "JCT 2024 & Building Safety",
+          "spine_color": "#5A232D",
+          "title": "JCT D&B 2024 - Building Safety",
+          "author": "Construction & Infrastructure Team",
+          "publication": "Mills & Reeve",
+          "published_date": "2024–2026",
+          "read_time_mins": 10,
+          "access": "Open Access",
+          "url": "https://www.mills-reeve.com/insights/publications/jct-db-2024-building-safety",
+          "why_read": "For our rotating regulatory slot, we start right inside your UK construction niche. This sharp clause-level breakdown shows how JCT Design & Build 2024 handles the Building Safety Act and Building Regulations Part 2A—and, crucially for contract review automation, where the standard form stays deliberately silent.",
+          "takeaways": [
+            "Why JCT 2024's 'light-touch' drafting embeds universal Part 2A dutyholder obligations (Principal Designer and Principal Contractor) without solving Higher-Risk Building (HRB) workflows.",
+            "How statutory building information flows (Regulations 11A/11Q) translate into concrete review checkpoints you could encode into an in-house playbook.",
+            "Which bespoke amendments legal teams still have to draft around Building Safety Regulator Gateway delays, change control, and 15-year DPA liability alignment."
+          ]
+        },
+        {
+          "id": "ed1-4",
+          "pillar": "UK & US Politics",
+          "pillar_key": "politics",
+          "depth": "Light Read",
+          "spine_short_title": "Fiscal Devolution Roadmap",
+          "spine_color": "#8C5A2B",
+          "title": "What should be in the fiscal devolution roadmap?",
+          "author": "Institute for Government",
+          "publication": "Institute for Government",
+          "published_date": "2026",
+          "read_time_mins": 6,
+          "access": "Open Access",
+          "url": "https://www.instituteforgovernment.org.uk/comment/fiscal-devolution-roadmap",
+          "why_read": "Zero party spin, zero outrage—just clear institutional thinking on one of the quieter structural shifts in UK politics. It explains how regional power actually collides with Treasury control when central ambitions hit local authority budgets.",
+          "takeaways": [
+            "The distinction between delegating political responsibility to regional mayors and genuinely transferring tax-raising or spending autonomy.",
+            "Why local fiscal sustainability shapes whether major public-sector infrastructure and housing initiatives ever move past white papers.",
+            "A clean, non-partisan framework for separating devolution rhetoric from real statutory and budgetary power shifts."
+          ]
+        },
+        {
+          "id": "ed1-5",
+          "pillar": "Manchester United",
+          "pillar_key": "man-utd",
+          "depth": "Light Read",
+          "spine_short_title": "United's Soft Underbelly",
+          "spine_color": "#7A1E24",
+          "title": "The soft underbelly of Manchester United",
+          "author": "Jonathan Wilson",
+          "publication": "Wilson's World (Substack)",
+          "published_date": "December 2026",
+          "read_time_mins": 6,
+          "access": "Substack",
+          "url": "https://jonawils.substack.com/p/the-soft-underbelly-of-manchester",
+          "why_read": "If you enjoy The Athletic's tactical rigour on United, Jonathan Wilson brings the same cool-headed historical and structural lens—skipping knee-jerk transfer chatter to explain why United keep conceding soft goals and cycling through managers without fixing the underlying shape.",
+          "takeaways": [
+            "How recurring defensive vulnerabilities reflect deeper structural disconnects between midfield protection, pressing cues, and back-line spacing.",
+            "Why United's inability to protect clean sheets echoes historical warning signs rather than just a run of bad finishing luck.",
+            "A calm, systems-level antidote to post-match noise—useful whether you're unwinding or admiring clear analytical writing."
+          ]
+        }
+      ]
+    }
+  ]
+}
