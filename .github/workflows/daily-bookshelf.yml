@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: read
 
 jobs:
   refresh-bookshelf:
@@ -24,17 +25,22 @@ jobs:
       - name: Harvest and HTTP-200 verify latest RSS candidates
         run: python3 scripts/fetch_candidates.py
 
+      - name: Sync Dylan's reading feedback
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_feedback.py
+
       - name: Curate and publish today's edition (when GEMINI_API_KEY secret is set)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/curate_edition.py
 
-      - name: Commit updated candidates and editions
+      - name: Commit updated candidates, feedback, and editions
         run: |
-          if [ -n "$(git status --porcelain data/candidates.json data/editions.json)" ]; then
+          if [ -n "$(git status --porcelain data/candidates.json data/feedback.json data/editions.json)" ]; then
             git config user.name "daily-bookshelf-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/candidates.json data/editions.json
+            git add data/candidates.json data/feedback.json data/editions.json
             git commit -m "chore: daily bookshelf refresh ($(date -u +%Y-%m-%d))"
             git push
           else
