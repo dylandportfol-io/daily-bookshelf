@@ -38,6 +38,11 @@
             <select id="edition-select" aria-label="Choose past edition"></select>
           </label>
 
+          <button type="button" class="sync-btn" id="sync-btn" aria-haspopup="dialog" aria-controls="sync-modal" title="Configure feedback sync with GitHub">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-btn-label">Sync</span>
+          </button>
+
           <div class="theme-switcher" role="group" aria-label="Reading room theme">
             <button type="button" class="theme-btn" data-theme-option="paper" title="Paper (Warm Ivory)">Paper</button>
             <button type="button" class="theme-btn" data-theme-option="sepia" title="Sepia (Antique Vellum)">Sepia</button>
@@ -105,12 +110,48 @@
       <div class="footer-colophon">
         <p class="colophon-title">The Daily Bookshelf</p>
         <p class="colophon-copy">
-          Refreshed automatically each morning at 07:00 London time. Built for slow, focused reading with zero AI hype, zero partisan noise, and zero clickbait.
+          Refreshed automatically each morning at 07:00 London time. Every 👍 and 👎 you record feeds directly into tomorrow’s and future weeks’ editions.
         </p>
         <p class="colophon-meta mono-label" id="last-updated-label"></p>
       </div>
     </div>
   </footer>
+
+  <!-- Feedback Sync Modal -->
+  <div class="modal-backdrop" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title" hidden>
+    <div class="sync-modal">
+      <div class="sync-modal-head">
+        <h2 id="sync-modal-title">Feedback Sync</h2>
+        <button type="button" class="modal-close" id="sync-modal-close" aria-label="Close feedback sync dialog">×</button>
+      </div>
+
+      <p class="sync-modal-intro">
+        Your 👍 / 👎 ratings and notes are compiled into <code>data/feedback.json</code> every morning so future editions learn your taste across days and weeks.
+      </p>
+
+      <div class="sync-option-card">
+        <span class="section-micro-label">Works Immediately · Zero Setup</span>
+        <p>Click 👍 or 👎 on any reading card, add an optional one-line note, and click <strong>Send to Shelf via GitHub ↗</strong> to save it as a tagged feedback issue.</p>
+      </div>
+
+      <div class="sync-option-card">
+        <span class="section-micro-label">Optional · 1-Click Silent Sync</span>
+        <p>
+          For instant in-page saving with no popups, create a
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-Grained GitHub Token</a>
+          scoped <strong>only</strong> to <code>daily-bookshelf</code> with <strong>Issues: Read and write</strong>, then paste it once below. It stays strictly in this browser’s <code>localStorage</code>.
+        </p>
+        <div class="sync-input-row">
+          <input type="password" id="sync-token-input" placeholder="github_pat_…" autocomplete="off" spellcheck="false" />
+          <button type="button" class="btn-sync-save" id="sync-save-btn">Save &amp; Test</button>
+        </div>
+        <div class="sync-modal-footer">
+          <span class="sync-status-msg" id="sync-status-msg" aria-live="polite"></span>
+          <button type="button" class="btn-sync-disconnect" id="sync-disconnect-btn" hidden>Disconnect</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js" defer></script>
 </body>
