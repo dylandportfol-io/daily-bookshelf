@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cloud daily curator for The Daily Bookshelf (GitHub Actions).
 
-Reads profile.md, data/editions.json, and HTTP-200-verified data/candidates.json.
+Reads profile.md, data/editions.json, HTTP-200-verified data/candidates.json,
+and multi-week reader taste memory from data/feedback.json.
 If GEMINI_API_KEY is configured as a GitHub Actions secret, asks Gemini to pick
 5 personalised, non-repeating articles strictly from data/candidates.json, writes
 bespoke `why_read` and `takeaways`, re-verifies HTTP 200 on every chosen URL, and
@@ -24,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROFILE_PATH = ROOT / "profile.md"
 EDITIONS_PATH = ROOT / "data" / "editions.json"
 CANDIDATES_PATH = ROOT / "data" / "candidates.json"
+FEEDBACK_PATH = ROOT / "data" / "feedback.json"
 
 LONDON_TZ = ZoneInfo("Europe/London")
 
@@ -95,6 +97,44 @@ def call_gemini(api_key: str, prompt: str) -> dict:
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
+def load_feedback_block() -> str:
+    if not FEEDBACK_PATH.exists():
+        return "No thumbs up/down feedback recorded yet."
+    try:
+        fb = json.loads(FEEDBACK_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return "No thumbs up/down feedback recorded yet."
+    if not fb.get("total_votes"):
+        return "No thumbs up/down feedback recorded yet."
+
+    compact = {
+        "total_votes": fb.get("total_votes", 0),
+        "publication_scores": fb.get("publication_scores", {}),
+        "author_scores": fb.get("author_scores", {}),
+        "recent_votes_last_30_days": [
+            {
+                "vote": v.get("vote"),
+                "title": v.get("title"),
+                "publication": v.get("publication"),
+                "author": v.get("author"),
+                "pillar_key": v.get("pillar_key"),
+                "note": v.get("note", ""),
+                "edition_date": v.get("edition_date", ""),
+            }
+            for v in fb.get("recent_votes", [])[:40]
+        ],
+        "pillar_notes": fb.get("pillar_notes", {}),
+    }
+    return (
+        "Actively use this multi-week feedback to calibrate today's selection and why_read framing:\n"
+        "- Favour publications, authors, depth levels, and angles with positive `up` votes.\n"
+        "- Actively deprioritise or avoid publications/authors/styles with `down` votes "
+        "(avoid any publication with net <= -2 unless uniquely critical).\n"
+        "- Directly heed every written note inside `pillar_notes` and `recent_votes_last_30_days`.\n"
+        + json.dumps(compact, ensure_ascii=False, indent=2)
+    )
+
+
 def validate_new_edition(new_ed: dict, editions_data: dict, candidate_urls: set[str], today_iso: str) -> None:
     if new_ed.get("date") != today_iso:
         new_ed["date"] = today_iso
@@ -143,6 +183,7 @@ def main() -> None:
     editions_data = json.loads(EDITIONS_PATH.read_text(encoding="utf-8"))
     candidates_data = json.loads(CANDIDATES_PATH.read_text(encoding="utf-8"))
     profile_text = PROFILE_PATH.read_text(encoding="utf-8")
+    feedback_block = load_feedback_block()
 
     now_london = dt.datetime.now(LONDON_TZ)
     today_iso = now_london.strftime("%Y-%m-%d")
@@ -169,7 +210,6 @@ def main() -> None:
     ]
     next_num = max((int(ed.get("edition_number", 0)) for ed in editions_data.get("editions", [])), default=0) + 1
 
-    # Compact pool grouped by pillar
     grouped: dict[str, list[dict]] = {}
     for c in candidates:
         grouped.setdefault(c["pillar_key"], []).append(c)
@@ -178,6 +218,9 @@ def main() -> None:
 
 READER PROFILE:
 {profile_text}
+
+DYLAN'S READING FEEDBACK & MULTI-WEEK TASTE MEMORY:
+{feedback_block}
 
 TODAY:
 - edition_number: {next_num}
@@ -217,7 +260,7 @@ Return ONLY valid JSON matching this exact shape:
       "read_time_mins": 10,
       "access": "<Open Access or Substack or Paywalled>",
       "url": "<EXACT verbatim URL from candidate>",
-      "why_read": "<bespoke 2-3 sentences tailored directly to Dylan's legal engineering transition, AIGP, or knowledge gaps>",
+      "why_read": "<bespoke 2-3 sentences tailored directly to Dylan's legal engineering transition, AIGP, feedback history, or knowledge gaps>",
       "takeaways": ["<concrete takeaway 1>", "<concrete takeaway 2>", "<concrete takeaway 3>"]
     }},
     {{ "id": "ed{next_num}-2", "pillar": "In-House Legal Ops & Buying", "pillar_key": "in-house-ops", "depth": "Deep Dive", "spine_color": "#1F3247", ... }},
