@@ -1,0 +1,42 @@
+name: Daily Bookshelf Refresh
+
+on:
+  schedule:
+    # Runs every day at 06:45 UTC (06:45 GMT / 07:45 BST) even when your Mac is off
+    - cron: '45 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-bookshelf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Harvest and HTTP-200 verify latest RSS candidates
+        run: python3 scripts/fetch_candidates.py
+
+      - name: Curate and publish today's edition (when GEMINI_API_KEY secret is set)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/curate_edition.py
+
+      - name: Commit updated candidates and editions
+        run: |
+          if [ -n "$(git status --porcelain data/candidates.json data/editions.json)" ]; then
+            git config user.name "daily-bookshelf-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/candidates.json data/editions.json
+            git commit -m "chore: daily bookshelf refresh ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No changes to commit."
+          fi
