@@ -1,34 +1,148 @@
 {
   "site_title": "The Daily Bookshelf",
   "curator_for": "Dylan",
-  "last_updated": "2026-12-30T13:30:00Z",
+  "last_updated": "2027-01-01T10:20:00Z",
   "editions": [
+    {
+      "edition_number": 2,
+      "date": "2027-01-01",
+      "display_date": "Friday, 1 January 2027",
+      "regulatory_focus": "Data Protection — UK Data (Use and Access) Act 2025",
+      "editors_note": "Happy New Year. Edition № 002 opens 2027 with Google DeepMind's candid look at supervising autonomous AI agents in real time, a sharp warning on the hidden maintenance debt of legal tech stacks, and the UK government's live commencement timetable for the Data (Use and Access) Act 2025. For lighter reading, the Institute for Government stress-tests fiscal arithmetic behind long-term political plans, and Grace Robertson examines why Manchester United's underlying numbers leave far less margin for error than headlines suggest.",
+      "articles": [
+        {
+          "id": "ed2-1",
+          "pillar": "Agentic AI & Legal Engineering",
+          "pillar_key": "agentic-legal-eng",
+          "depth": "Deep Dive",
+          "spine_short_title": "Agent Security Oversight",
+          "spine_color": "#234238",
+          "title": "Real-time security oversight for autonomous AI agents",
+          "author": "Google DeepMind",
+          "publication": "Google DeepMind",
+          "published_date": "22 December 2026",
+          "read_time_mins": 11,
+          "access": "Open Access",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "why_read": "Straight from Demis Hassabis's lab, this is exactly the grounded, first-principles systems writing you gravitate towards. When legal workflows move from drafting assistants to autonomous multi-step agents touching sensitive contracts, real-time oversight becomes both an engineering architecture requirement and a core AIGP governance control.",
+          "takeaways": [
+            "Why supervising autonomous agents requires an independent, real-time oversight layer—not just one-off pre-deployment testing or static system prompts.",
+            "How separating the action-taking agent from a dedicated security monitor changes failure containment when tools, data access, and external APIs are involved.",
+            "A concrete control pattern you can cite directly when pitching in-house General Counsel on why an automated legal workflow is safe to govern."
+          ]
+        },
+        {
+          "id": "ed2-2",
+          "pillar": "In-House Legal Ops & Buying",
+          "pillar_key": "in-house-ops",
+          "depth": "Deep Dive",
+          "spine_short_title": "The Gardening Problem",
+          "spine_color": "#1F3247",
+          "title": "The Gardening Problem: Your Tech Estate Is Overwhelming You",
+          "author": "Jennie Strickland",
+          "publication": "Artificial Lawyer",
+          "published_date": "15 December 2026",
+          "read_time_mins": 8,
+          "access": "Open Access",
+          "url": "https://www.artificiallawyer.com/2026/12/15/the-gardening-problem-your-tech-estate-is-overwhelming-you/",
+          "why_read": "Most aspiring legal engineers obsess over building the next workflow while overlooking what happens six months later when an in-house team is drowning in orphaned tools. This sharp essay explains the maintenance reality that separates admired internal builders from people who just ship shelfware.",
+          "takeaways": [
+            "Why every new software tool or automated workflow creates ongoing 'watering and feeding' obligations—integrations, playbook drift, permissions, and owner turnover.",
+            "How legal ops leaders decide when to prune, consolidate, or integrate existing systems instead of buying another standalone point solution.",
+            "A pragmatic lens for designing lean, maintainable legal workflows that keep earning trust long after launch day."
+          ]
+        },
+        {
+          "id": "ed2-3",
+          "pillar": "Regulatory & Contract Depth",
+          "pillar_key": "regulatory-contracts",
+          "depth": "Deep Dive",
+          "spine_short_title": "UK Data Act Timetable",
+          "spine_color": "#5A232D",
+          "title": "Data Use and Access Act 2025: plans for commencement",
+          "author": "DSIT",
+          "publication": "GOV.UK DSIT",
+          "published_date": "18 December 2026",
+          "read_time_mins": 10,
+          "access": "Open Access",
+          "url": "https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement",
+          "why_read": "Rotating away from construction into data protection, this primary-source GOV.UK commencement schedule is essential ground truth for anyone automating UK in-house privacy and commercial contracting workflows. Rather than law-firm hearsay, you get the exact sequencing of which obligations actually take effect and when.",
+          "takeaways": [
+            "How to read primary commencement guidance to distinguish provisions that are already live law from reforms still awaiting secondary legislation.",
+            "Where staged data-protection commencement affects DPA templates, automated decision-making governance, and cross-border compliance playbooks.",
+            "A repeatable habit for legal engineers: anchoring workflow logic directly to authoritative statutory timelines rather than summary blogs."
+          ]
+        },
+        {
+          "id": "ed2-4",
+          "pillar": "UK & US Politics",
+          "pillar_key": "politics",
+          "depth": "Light Read",
+          "spine_short_title": "The Bigger Fiscal Picture",
+          "spine_color": "#8C5A2B",
+          "title": "Calling the 10-year plan ‘fully costed’ misses the bigger fiscal picture",
+          "author": "Institute for Government",
+          "publication": "Institute for Government",
+          "published_date": "22 December 2026",
+          "read_time_mins": 6,
+          "access": "Open Access",
+          "url": "https://www.instituteforgovernment.org.uk/comment/10-year-plan-fully-costed-fiscal-picture",
+          "why_read": "Classic non-partisan Whitehall scrutiny: no partisan point-scoring, just checking whether the numbers in a 10-year political ambition actually reconcile with real capital and departmental budgets. It's a quick, clear exercise in separating headline savings from long-run delivery costs.",
+          "takeaways": [
+            "Why reallocating capital savings (such as cancelling carbon capture investment) rarely covers multi-year recurring public-service commitments.",
+            "How cutting public bodies looks clean on a press-release spreadsheet while often reducing the delivery capacity needed to execute policy.",
+            "A crisp mental filter for reading any 'fully costed' UK or US political pledge with calm scepticism."
+          ]
+        },
+        {
+          "id": "ed2-5",
+          "pillar": "Manchester United",
+          "pillar_key": "man-utd",
+          "depth": "Light Read",
+          "spine_short_title": "United's Narrow Margin",
+          "spine_color": "#7A1E24",
+          "title": "Man Utd are a normal finishing slump away from relegation",
+          "author": "Grace Robertson",
+          "publication": "Grace on Football",
+          "published_date": "4 December 2026",
+          "read_time_mins": 7,
+          "access": "Substack",
+          "url": "https://www.graceonfootball.com/p/man-utd-are-a-normal-finishing-slump",
+          "why_read": "If you love The Athletic's measured, data-literate football writing, Grace Robertson hits the exact same note. No panic, no hot takes—just a sober look at how close United's underlying shot quality and chance balance sit to genuine danger if finishing cools off.",
+          "takeaways": [
+            "How separating short-term finishing variance from underlying chance creation reveals whether recent results are sustainable or fragile.",
+            "Why 'I don't think it will happen, but it could happen' probabilistic framing beats binary pundit predictions.",
+            "A sharp new Substack voice to add alongside Jonathan Wilson for grounded Premier League analysis."
+          ]
+        }
+      ]
+    },
     {
       "edition_number": 1,
       "date": "2026-12-30",
       "display_date": "Wednesday, 30 December 2026",
-      "regulatory_focus": "UK Construction — JCT 2024 & Building Safety",
-      "editors_note": "Welcome to your inaugural shelf. Today's three deep dives tackle the exact triangle that turns legal curiosity into legal engineering craft: how to stress-test non-deterministic agents, why in-house teams stall after buying AI, and where unamended JCT 2024 contracts leave statutory building-safety exposure open. To balance the weight, we close with a calm Whitehall look at fiscal devolution and Jonathan Wilson's incisive diagnosis of Manchester United's defensive fragility.",
+      "regulatory_focus": "UK Construction — Building Safety & Regs",
+      "editors_note": "Welcome to your refreshed inaugural shelf—every link now live-verified HTTP 200. Today's three deep dives tackle the core triangle of legal engineering: how to rigorously evaluate LLM agents, how in-house legal teams actually establish baselines before buying AI, and the statutory Building Regulations duties binding clients, designers, and contractors. We close with calm Whitehall thinking on fiscal devolution and Jonathan Wilson's incisive diagnosis of Manchester United's defensive fragility.",
       "articles": [
         {
           "id": "ed1-1",
           "pillar": "Agentic AI & Legal Engineering",
           "pillar_key": "agentic-legal-eng",
           "depth": "Deep Dive",
-          "spine_short_title": "Demystifying Agent Evals",
+          "spine_short_title": "AI Evals FAQ",
           "spine_color": "#234238",
-          "title": "Demystifying evals for AI agents",
-          "author": "Anthropic Engineering",
-          "publication": "Anthropic",
-          "published_date": "2026",
-          "read_time_mins": 14,
+          "title": "AI Evals: Everything You Need to Know",
+          "author": "Hamel Husain",
+          "publication": "Hamel's Blog",
+          "published_date": "18 September 2026",
+          "read_time_mins": 16,
           "access": "Open Access",
-          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
-          "why_read": "As you build automated workflows for risk-averse in-house legal teams, prompting gets you a demo—evals get you permission to ship. This grounded engineering guide directly addresses your gap around stress-testing agentic systems and mirrors the validation discipline you'll also need for AIGP governance exams.",
+          "url": "https://hamel.dev/blog/posts/evals-faq/",
+          "why_read": "Directly targets your biggest technical gap—evaluating and stress-testing agentic workflows—with zero hype. Distilled from teaching 5,000+ engineers and PMs, it gives you the exact practical backbone you need before any in-house legal team will trust an automated workflow in production.",
           "takeaways": [
-            "Why evaluating multi-step legal agents requires grading trajectories, transcripts, and final state—not just checking a single final response.",
-            "How to combine deterministic code-based graders, model-based rubrics, and targeted human legal review without creating an unmaintainable test suite.",
-            "A practical mental model for separating reliable failure-mode detection from fragile prompt tweaking before an in-house team trusts a workflow."
+            "How to move from vague 'vibe checks' to structured error analysis grounded in real domain failure modes across retrieval and agent trajectories.",
+            "When deterministic code checks outperform LLM-as-a-judge rubrics—and how to calibrate automated graders against expert human legal judgment.",
+            "Why investing early in a small, sharp eval dataset speeds up workflow iteration more than endlessly rewriting system prompts."
           ]
         },
         {
@@ -36,20 +150,20 @@
           "pillar": "In-House Legal Ops & Buying",
           "pillar_key": "in-house-ops",
           "depth": "Deep Dive",
-          "spine_short_title": "In-House AI Reality",
+          "spine_short_title": "Before the Legal Demo",
           "spine_color": "#1F3247",
-          "title": "Inhouse Embraces AI…And Does Little With It",
-          "author": "Artificial Lawyer",
+          "title": "Buying Legal AI Starts Before the Demo",
+          "author": "Suzanna O'Donohue",
           "publication": "Artificial Lawyer",
-          "published_date": "August 2026",
-          "read_time_mins": 8,
+          "published_date": "16 December 2026",
+          "read_time_mins": 9,
           "access": "Open Access",
-          "url": "https://www.artificiallawyer.com/2026/08/18/inhouse-embraces-ai-and-does-little-with-it/",
-          "why_read": "Understanding why corporate legal departments buy tools yet fail to operationalise them is arguably a legal engineer's highest-leverage edge. Read this with a builder's eye: the gap between licensing AI and embedding it into daily contracting is exactly the problem your future role gets hired to solve.",
+          "url": "https://www.artificiallawyer.com/2026/12/16/buying-legal-ai-starts-before-the-demo/",
+          "why_read": "Understanding how in-house legal teams actually run and buy AI tools is a massive advantage as you step into legal engineering. Read this with a builder's eye: vendor demos showcase possibilities, while internal baselines determine whether a tool earns budget, adoption, and renewal.",
           "takeaways": [
-            "Why adding isolated AI point solutions onto fragmented drives and missing playbooks simply scales operational chaos rather than fixing it.",
-            "How the gap between headline adoption metrics and actual workflow integration shapes what General Counsel genuinely value during procurement.",
-            "Questions to diagnose whether an in-house team has the data foundations and named workflow ownership required before you automate anything."
+            "Why evaluating legal AI against your own messy baseline contracts and cycle times beats being dazzled by curated vendor demos.",
+            "How legal ops teams frame measurable business value before entering procurement so CFOs and General Counsel stay aligned.",
+            "The discovery questions a legal engineer should ask first to prove whether an automated workflow genuinely matters to the business."
           ]
         },
         {
@@ -57,20 +171,20 @@
           "pillar": "Regulatory & Contract Depth",
           "pillar_key": "regulatory-contracts",
           "depth": "Deep Dive",
-          "spine_short_title": "JCT 2024 & Building Safety",
+          "spine_short_title": "Building Regs Duties",
           "spine_color": "#5A232D",
-          "title": "JCT D&B 2024 - Building Safety",
-          "author": "Construction & Infrastructure Team",
-          "publication": "Mills & Reeve",
-          "published_date": "2024–2026",
-          "read_time_mins": 10,
+          "title": "Design and building work: meeting building requirements",
+          "author": "Building Safety Regulator",
+          "publication": "GOV.UK Building Safety Regulator",
+          "published_date": "29 December 2026",
+          "read_time_mins": 11,
           "access": "Open Access",
-          "url": "https://www.mills-reeve.com/insights/publications/jct-db-2024-building-safety",
-          "why_read": "For our rotating regulatory slot, we start right inside your UK construction niche. This sharp clause-level breakdown shows how JCT Design & Build 2024 handles the Building Safety Act and Building Regulations Part 2A—and, crucially for contract review automation, where the standard form stays deliberately silent.",
+          "url": "https://www.gov.uk/guidance/design-and-building-work-meeting-building-requirements",
+          "why_read": "Right inside your UK construction focus, this authoritative guidance from the Building Safety Regulator sets out the exact statutory duties and competence requirements under the Building Regulations that JCT 2024 contracts sit on top of. Primary regulatory clarity is what lets you turn compliance duties into reliable contract review playbooks.",
           "takeaways": [
-            "Why JCT 2024's 'light-touch' drafting embeds universal Part 2A dutyholder obligations (Principal Designer and Principal Contractor) without solving Higher-Risk Building (HRB) workflows.",
-            "How statutory building information flows (Regulations 11A/11Q) translate into concrete review checkpoints you could encode into an in-house playbook.",
-            "Which bespoke amendments legal teams still have to draft around Building Safety Regulator Gateway delays, change control, and 15-year DPA liability alignment."
+            "How statutory duties split across Clients, Designers, and Contractors (including Principal Designer and Principal Contractor roles) on every project.",
+            "What 'competence requirements' practically require parties to evidence, record, and flow down through project appointments and contracts.",
+            "Which compliance checkpoints belong inside an automated JCT/construction contract review workflow to catch unallocated statutory risk."
           ]
         },
         {
@@ -108,7 +222,7 @@
           "read_time_mins": 6,
           "access": "Substack",
           "url": "https://jonawils.substack.com/p/the-soft-underbelly-of-manchester",
-          "why_read": "If you enjoy The Athletic's tactical rigour on United, Jonathan Wilson brings the same cool-headed historical and structural lens—skipping knee-jerk transfer chatter to explain why United keep conceding soft goals and cycling through managers without fixing the underlying shape.",
+          "why_read": "If you enjoy The Athletic's tactical rigour on United, Jonathan Wilson brings the same cool-headed historical and structural lens—skipping knee-jerk transfer chatter to explain why United keep leaking goals (25 in eight games) and what Mauricio Pochettino can realistically fix.",
           "takeaways": [
             "How recurring defensive vulnerabilities reflect deeper structural disconnects between midfield protection, pressing cues, and back-line spacing.",
             "Why United's inability to protect clean sheets echoes historical warning signs rather than just a run of bad finishing luck.",
